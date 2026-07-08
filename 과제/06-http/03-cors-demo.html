@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>CORS 에러 관찰</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    pre {
+      background: #f3f4f6;
+      padding: 12px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>CORS 실험</h1>
+  <p>F12로 콘솔을 열어 두고 버튼을 눌러 보기</p>
+
+  <button id="ok">CORS 허용하는 서버 (jsonplaceholder)</button>
+  <button id="blocked">CORS 허용 안 하는 서버 (google.com)</button>
+  <pre id="out"></pre>
+
+  <script>
+    const out = document.getElementById('out');
+
+    // 성공하는 경우: 서버가 Access-Control-Allow-Origin 헤더로 허락해 줌
+    document.getElementById('ok').addEventListener('click', async () => {
+      const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');
+      const data = await res.json();
+      out.textContent = '성공: ' + JSON.stringify(data);
+    });
+
+    // 막히는 경우: fetch 코드는 위와 똑같은데 서버가 허락을 안 해서 막힌다
+    document.getElementById('blocked').addEventListener('click', async () => {
+      try {
+        await fetch('https://www.google.com/search?q=cors');
+      } catch (err) {
+        out.textContent =
+          '실패: ' + err.message +
+          '\n\n콘솔에 "blocked by CORS policy" 에러가 떠 있다.' +
+          '\n내 코드 문제가 아니라 서버가 허락(Access-Control-Allow-Origin)을 안 해준 것.';
+      }
+    });
+  </script>
+</body>
+</html>

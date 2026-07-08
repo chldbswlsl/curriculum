@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>localStorage vs sessionStorage</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    body.dark {
+      background: #111827;
+      color: #e5e7eb;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <h1>스토리지 비교</h1>
+
+  <h2>테마 → localStorage</h2>
+  <button id="theme-toggle">테마 전환</button>
+  <p>탭을 닫고 다시 열어도 테마가 유지된다 (localStorage는 영구 저장)</p>
+
+  <h2>임시 메모 → sessionStorage</h2>
+  <textarea id="draft" placeholder="입력하고 새로고침 vs 탭 닫고 다시 열기 비교"></textarea>
+  <p>새로고침(F5)에는 살아 있지만, 탭을 닫으면 사라진다</p>
+
+  <script>
+    // 테마: localStorage에 저장
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const theme = document.body.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+    });
+
+    // 임시 메모: sessionStorage에 저장
+    const draft = document.getElementById('draft');
+    draft.value = sessionStorage.getItem('draft') || '';
+
+    draft.addEventListener('input', () => {
+      sessionStorage.setItem('draft', draft.value);
+    });
+
+    // 참고: 객체는 문자열로 바꿔서 저장해야 한다
+    localStorage.setItem('user', JSON.stringify({ name: 'Kim' }));
+    const user = JSON.parse(localStorage.getItem('user'));
+    console.log(user.name); // Kim
+  </script>
+</body>
+</html>

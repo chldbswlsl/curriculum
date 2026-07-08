@@ -1,0 +1,6 @@
+# 의존성과 빌드 결과물은 올리지 않는다
+node_modules/
+dist/
+
+# 14장 연습 저장소의 백업 히스토리 (로컬 보관용)
+과제/14-git-practice/.git-backup/

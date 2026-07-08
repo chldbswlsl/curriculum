@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid 페이지 레이아웃</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    /* 기본은 모바일: 위에서 아래로 쌓기 */
+    .page {
+      display: grid;
+      min-height: 100vh;
+      grid-template-areas:
+        "header"
+        "main"
+        "sidebar"
+        "footer";
+      grid-template-rows: auto 1fr auto auto;
+    }
+
+    /* 넓어지면 사이드바를 옆으로 */
+    @media (min-width: 768px) {
+      .page {
+        grid-template-areas:
+          "header header"
+          "sidebar main"
+          "footer footer";
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+    }
+
+    header {
+      grid-area: header;
+      background: #1e293b;
+      color: white;
+      padding: 16px;
+    }
+    aside {
+      grid-area: sidebar;
+      background: #f1f5f9;
+      padding: 16px;
+    }
+    main {
+      grid-area: main;
+      padding: 16px;
+    }
+    footer {
+      grid-area: footer;
+      background: #e2e8f0;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>관리자 페이지</header>
+    <aside>
+      <h2>메뉴</h2>
+      <ul>
+        <li>재고 관리</li>
+        <li>주문 관리</li>
+        <li>통계</li>
+      </ul>
+    </aside>
+    <main>
+      <h1>대시보드</h1>
+      <p>창을 768px보다 좁히면 사이드바가 본문 아래로 내려간다.</p>
+    </main>
+    <footer>&copy; 2026</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반응형 카드 목록</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f3f4f6;
+    }
+    /* 미디어쿼리 없이 반응형이 되는 부분 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .thumb {
+      background: #dbeafe;
+      border-radius: 8px;
+      height: 120px;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+    }
+    .price {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>상품 목록</h1>
+  <p>창 너비를 줄였다 늘려 보면 칸 수가 자동으로 바뀐다.</p>
+
+  <div class="cards">
+    <article class="card"><div class="thumb"></div><h2>상품 1</h2><p class="price">12,000원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 2</h2><p class="price">8,500원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 3</h2><p class="price">30,000원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 4</h2><p class="price">5,900원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 5</h2><p class="price">21,000원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 6</h2><p class="price">7,700원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 7</h2><p class="price">15,000원</p></article>
+    <article class="card"><div class="thumb"></div><h2>상품 8</h2><p class="price">9,900원</p></article>
+  </div>
+</body>
+</html>

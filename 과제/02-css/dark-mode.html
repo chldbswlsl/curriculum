@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다크 모드</title>
+  <style>
+    /* 색은 전부 변수로만 관리 */
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --card-bg: #f3f4f6;
+      --primary: #2563eb;
+    }
+
+    /* OS가 다크 모드면 변수 값만 바꾼다 */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --text: #e5e7eb;
+        --card-bg: #1f2937;
+        --primary: #3b82f6;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 400px;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+    }
+    h1 {
+      /* 화면 크기에 따라 1.25rem ~ 2rem 사이로 변한다 */
+      font-size: clamp(1.25rem, 4vw, 2rem);
+    }
+  </style>
+</head>
+<body>
+  <h1>다크 모드 데모</h1>
+  <div class="card">
+    <p>OS의 다크 모드 설정을 바꿔 보면 색이 한꺼번에 바뀐다.</p>
+    <p>색을 하드코딩한 곳이 없고 전부 var()를 쓰기 때문.</p>
+    <button>버튼도 변수 색</button>
+  </div>
+</body>
+</html>

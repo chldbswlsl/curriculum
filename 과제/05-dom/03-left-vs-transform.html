@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>left vs transform</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    .track {
+      position: relative;
+      height: 60px;
+      background: #f3f4f6;
+      margin-bottom: 24px;
+    }
+    .box {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      top: 5px;
+    }
+
+    /* left를 바꾸면 매 프레임 레이아웃을 다시 계산한다 */
+    .box-left {
+      background: crimson;
+      left: 0;
+      transition: left 2s linear;
+    }
+    .running .box-left {
+      left: calc(100% - 50px);
+    }
+
+    /* transform은 합성 단계만 다시 해서 부드럽다 */
+    .box-transform {
+      background: seagreen;
+      transition: transform 2s linear;
+    }
+    .running .box-transform {
+      transform: translateX(calc(100vw - 130px));
+    }
+  </style>
+</head>
+<body>
+  <h1>같은 이동, 다른 방식</h1>
+  <p>DevTools에서 Ctrl+Shift+P → "Show frames per second"로 FPS 미터를 켜고 비교해 보기</p>
+
+  <button id="run">실행</button>
+
+  <h2>left (빨강)</h2>
+  <div class="track"><div class="box box-left"></div></div>
+
+  <h2>transform (초록)</h2>
+  <div class="track"><div class="box box-transform"></div></div>
+
+  <script>
+    document.getElementById('run').addEventListener('click', () => {
+      document.body.classList.remove('running');
+      void document.body.offsetWidth; // transition 재시작용
+      document.body.classList.add('running');
+    });
+  </script>
+</body>
+</html>

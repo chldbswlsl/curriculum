@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>innerHTML vs Fragment</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    ul {
+      height: 200px;
+      overflow: auto;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>1000개 항목 추가 시간 비교</h1>
+
+  <button id="btn-bad">innerHTML += 방식</button>
+  <button id="btn-good">Fragment 방식</button>
+  <p id="result"></p>
+  <ul id="list"></ul>
+
+  <script>
+    const list = document.getElementById('list');
+    const result = document.getElementById('result');
+
+    // 나쁜 방식: 매번 innerHTML을 갱신해서 DOM을 계속 다시 그린다
+    document.getElementById('btn-bad').addEventListener('click', () => {
+      list.innerHTML = '';
+      const start = performance.now();
+
+      for (let i = 0; i < 1000; i++) {
+        list.innerHTML += `<li>항목 ${i}</li>`;
+      }
+
+      result.textContent = `innerHTML: ${(performance.now() - start).toFixed(1)}ms`;
+    });
+
+    // 좋은 방식: 메모리에서 다 조립하고 마지막에 한 번만 붙인다
+    document.getElementById('btn-good').addEventListener('click', () => {
+      list.innerHTML = '';
+      const start = performance.now();
+
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < 1000; i++) {
+        const li = document.createElement('li');
+        li.textContent = `항목 ${i}`;
+        fragment.appendChild(li);
+      }
+      list.appendChild(fragment);
+
+      result.textContent = `Fragment: ${(performance.now() - start).toFixed(1)}ms`;
+    });
+  </script>
+</body>
+</html>

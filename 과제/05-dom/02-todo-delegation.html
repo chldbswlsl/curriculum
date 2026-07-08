@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>이벤트 위임 할 일 목록</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>할 일 목록</h1>
+
+  <form id="todo-form">
+    <input id="todo-input" placeholder="할 일 입력" required />
+    <button type="submit">추가</button>
+  </form>
+
+  <ul id="todo-list">
+    <li>이벤트 위임 공부하기 <button class="delete">삭제</button></li>
+    <li>버블링 이해하기 <button class="delete">삭제</button></li>
+  </ul>
+
+  <script>
+    const form = document.getElementById('todo-form');
+    const input = document.getElementById('todo-input');
+    const list = document.getElementById('todo-list');
+
+    // 항목 추가
+    form.addEventListener('submit', event => {
+      event.preventDefault(); // 폼 제출 시 새로고침 막기
+
+      const li = document.createElement('li');
+      li.textContent = input.value + ' '; // textContent라서 XSS 걱정 없음
+
+      const button = document.createElement('button');
+      button.className = 'delete';
+      button.textContent = '삭제';
+      li.appendChild(button);
+
+      list.appendChild(li);
+      input.value = '';
+    });
+
+    // 삭제: 항목마다 리스너를 달지 않고 부모 ul에 하나만 단다 (이벤트 위임)
+    // 새로 추가된 항목의 삭제 버튼도 코드 추가 없이 동작한다!
+    list.addEventListener('click', event => {
+      if (event.target.classList.contains('delete')) {
+        event.target.closest('li').remove();
+      }
+    });
+  </script>
+</body>
+</html>

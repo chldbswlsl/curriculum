@@ -1,0 +1,4 @@
+# 과제 5: 커밋되면 안 되는 것들
+node_modules/
+dist/
+.env

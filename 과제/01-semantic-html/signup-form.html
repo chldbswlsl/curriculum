@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    form > div {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    fieldset label {
+      display: inline;
+    }
+    fieldset input {
+      width: auto;
+    }
+    button {
+      padding: 10px 24px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>회원가입</h1>
+
+    <form>
+      <div>
+        <!-- for와 id를 맞춰서 라벨과 입력을 연결 -->
+        <label for="email">이메일</label>
+        <input id="email" name="email" type="email" required autocomplete="email" />
+      </div>
+
+      <div>
+        <label for="password">비밀번호 (8자 이상)</label>
+        <input id="password" name="password" type="password" required
+               minlength="8" autocomplete="new-password" />
+      </div>
+
+      <div>
+        <label for="name">이름</label>
+        <input id="name" name="name" type="text" required autocomplete="name" />
+      </div>
+
+      <div>
+        <label for="tel">휴대전화</label>
+        <input id="tel" name="tel" type="tel" autocomplete="tel" />
+      </div>
+
+      <div>
+        <label for="birth">생년월일</label>
+        <input id="birth" name="birth" type="date" autocomplete="bday" />
+      </div>
+
+      <!-- 라디오 묶음은 fieldset + legend -->
+      <fieldset>
+        <legend>가입 경로</legend>
+        <label><input type="radio" name="channel" value="search" checked /> 검색</label>
+        <label><input type="radio" name="channel" value="friend" /> 지인 추천</label>
+        <label><input type="radio" name="channel" value="sns" /> SNS</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>약관 동의</legend>
+        <label><input type="checkbox" name="tos" required /> (필수) 이용약관 동의</label><br />
+        <label><input type="checkbox" name="marketing" /> (선택) 마케팅 수신 동의</label>
+      </fieldset>
+
+      <button type="submit">가입하기</button>
+    </form>
+  </main>
+</body>
+</html>

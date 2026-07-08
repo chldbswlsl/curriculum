@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>블로그 - 클로저 이해하기</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+    nav ul {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+    }
+    .layout {
+      display: flex;
+      gap: 24px;
+    }
+    .layout main { flex: 1; }
+    .layout aside {
+      width: 220px;
+      background: #f5f5f5;
+      padding: 16px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <p><strong>FE 블로그</strong></p>
+    <nav>
+      <ul>
+        <li><a href="#">홈</a></li>
+        <li><a href="#">글 목록</a></li>
+        <li><a href="#">소개</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 본문/사이드바 배치용 묶음. 의미가 없는 묶음이라 div를 씀 -->
+  <div class="layout">
+    <main>
+      <article>
+        <h1>클로저, 함수는 태어난 곳을 기억한다</h1>
+        <p>작성일: <time datetime="2026-07-01">2026년 7월 1일</time></p>
+
+        <section>
+          <h2>클로저란 무엇인가</h2>
+          <p>클로저는 함수가 자신이 선언된 위치의 변수를 기억하는 성질이다.</p>
+
+          <h3>렉시컬 스코프</h3>
+          <p>자바스크립트의 함수는 호출 위치가 아니라 선언 위치의 스코프를 따른다.</p>
+
+          <h3>캡슐화 수단으로서의 클로저</h3>
+          <p>바깥에서 직접 접근할 수 없는 상태를 만들 수 있다.</p>
+        </section>
+
+        <section>
+          <h2>React에서 클로저가 드러나는 순간</h2>
+          <p>useState의 함수형 업데이트가 필요한 이유가 바로 클로저다.</p>
+        </section>
+
+        <footer>
+          <p>태그: <a href="#">JavaScript</a>, <a href="#">클로저</a></p>
+        </footer>
+      </article>
+
+      <section>
+        <h2>댓글</h2>
+        <!-- 댓글 하나도 독립적인 글 단위라서 article -->
+        <article>
+          <h3>김철수</h3>
+          <p>덕분에 useState 버그를 이해했어요!</p>
+        </article>
+      </section>
+    </main>
+
+    <aside>
+      <h2>관련 글</h2>
+      <ul>
+        <li><a href="#">이벤트 루프 정리</a></li>
+        <li><a href="#">this는 호출 방식이 결정한다</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 FE 블로그</p>
+  </footer>
+</body>
+</html>
